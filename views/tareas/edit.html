@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="text-center"><i class="fas fa-edit me-2"></i>Editar Tarea</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('tareas_controller.edit', id=tarea.id) }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Título <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="title" value="{{ tarea.title }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Descripción</label>
+                        <textarea class="form-control" name="description" rows="4">{{ tarea.description or '' }}</textarea>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('tareas_controller.index') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Actualizar Tarea
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="text-center"><i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('auth_controller.login') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Usuario</label>
+                        <input type="text" class="form-control" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-sign-in-alt me-1"></i>Iniciar Sesión
+                    </button>
+                </form>
+                <hr>
+                <p class="text-center mb-0">
+                    ¿No tienes cuenta? 
+                    <a href="{{ url_for('auth_controller.register') }}" class="text-decoration-none">
+                        Regístrate aquí
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Usuario de demostración -->
+        <div class="card mt-3 bg-light">
+            <div class="card-body">
+                <h6 class="card-title">Usuario de prueba:</h6>
+                <p class="mb-1"><strong>Usuario:</strong> demo</p>
+                <p class="mb-0"><strong>Contraseña:</strong> demo123</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
